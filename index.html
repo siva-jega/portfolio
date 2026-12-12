@@ -53,7 +53,7 @@
     .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3rem; align-items: center; padding: 3rem 0 4.5rem; }
     h1 {
       margin: 0 0 1.25rem;
-      font-size: clamp(2.5rem, 5.4vw, 4.4rem);
+      font-size: clamp(2.18rem, 4.4vw, 3.75rem);
       line-height: 0.98;
       font-weight: 800;
       font-variation-settings: "wdth" 125;
@@ -118,6 +118,7 @@
       margin: 0; font-size: 1.55rem; line-height: 1.1; font-weight: 750;
       font-variation-settings: "wdth" 112; letter-spacing: -0.015em; scroll-margin-top: 1.5rem;
     }
+    .project h3 { overflow-wrap: anywhere; }
     .project .kind { display: block; margin-top: 0.4rem; color: var(--muted); font-size: 0.95rem; }
     .project.core h3::before {
       content: ""; display: inline-block; width: 0.7em; height: 0.7em; border-radius: 3px;
@@ -149,12 +150,14 @@
     .contact :focus-visible { outline-color: var(--signal); }
     footer { color: var(--muted); font-size: 0.9rem; padding: 0 0 3rem; }
 
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     @media (max-width: 860px) {
       .hero { grid-template-columns: 1fr; gap: 2.5rem; padding-top: 1.5rem; }
       .project, .edu { grid-template-columns: 1fr; gap: 0.75rem; }
       .skills { grid-template-columns: 1fr; gap: 1.5rem; }
       .contact { padding: 2rem 1.5rem; border-radius: 20px; }
-      .top nav { display: none; }
+      .top { flex-wrap: wrap; gap: .5rem; }
+      .top nav { flex-wrap: wrap; }
       .graph-wide { display: none; }
       .graph-compact { display: block; }
     }
@@ -174,20 +177,21 @@
     <main>
       <div class="hero">
         <div>
-          <h1>I build AI products end to end.</h1>
-          <p class="lede">Agents, retrieval and evaluation, plus the backend systems they run on: APIs, queues, databases and pipelines.</p>
-          <p class="where">AI engineer in Boston. M.S. in Information Technology at UMass Boston, graduating May 2027. Looking for AI Engineer roles starting June 2027.</p>
+          <h1>I build AI agents and the systems they run on.</h1>
+          <p class="lede">I connect language models to real tools, measure how well they work and build APIs that handle failures.</p>
+          <p class="where">Based in Boston. Completing my M.S. at UMass Boston in May 2027. Available for AI engineering roles from June 2027.</p>
           <div class="actions">
-            <a class="btn primary" href="mailto:s.jegatheesan001@umb.edu">Email me</a>
+            <a class="btn primary" href="demos/jobfit.html">Try JobFit</a>
+            <a class="btn" href="demos/skills.html">Try CV Parser</a>
+            <a class="btn" href="#contact">Contact</a>
             <a class="btn" href="https://github.com/siva-jega">GitHub</a>
-            <a class="btn" href="https://www.linkedin.com/in/siva-jega">LinkedIn</a>
           </div>
         </div>
 
         <figure>
-          <svg class="graph graph-wide" viewBox="0 0 600 380" role="img" aria-labelledby="graph-title graph-desc">
+          <svg class="graph graph-wide" viewBox="0 0 600 380" role="group" aria-labelledby="graph-title graph-desc">
             <title id="graph-title">How my projects fit together</title>
-            <desc id="graph-desc">Three input projects (voice, events, documents) feed an AI agent, and an evaluation project measures the agent and feeds back into it. Each box links to the project below.</desc>
+            <desc id="graph-desc">Explore five independent projects covering voice, events, documents, agents and evaluation. Select any box to jump to its project.</desc>
             <path class="edge e1" d="M190 62 C 250 62, 250 165, 318 176"/>
             <path class="edge e2" d="M190 190 L 318 190"/>
             <path class="edge e3" d="M190 318 C 250 318, 250 215, 318 204"/>
@@ -209,19 +213,19 @@
               <text class="role" x="24" y="311">Documents in</text>
               <text class="name" x="24" y="334">cv_parser</text>
             </a>
-            <a class="node core" href="#ecommerce-support-agent">
+            <a class="node core" href="#langgraph-agent-backend">
               <rect x="318" y="150" width="258" height="80" rx="14"/>
               <text class="role" x="336" y="178">Agent with tools, RAG and approvals</text>
-              <text class="name" x="336" y="206">ecommerce-support-agent</text>
+              <text class="name" x="336" y="206">Support agent</text>
             </a>
             <a class="node" href="#jobfit-ai">
               <rect x="366" y="290" width="182" height="64" rx="12"/>
-              <text class="role" x="382" y="315">Evaluation</text>
+              <text class="role" x="382" y="315">Skill matching</text>
               <text class="name" x="382" y="338">jobfit-ai</text>
             </a>
           </svg>
-          <svg class="graph graph-compact" viewBox="0 0 340 450" role="img" aria-labelledby="graph-title-m">
-            <title id="graph-title-m">How my projects fit together: voice, events and documents feed an AI agent, which an evaluation project measures.</title>
+          <svg class="graph graph-compact" viewBox="0 0 340 450" role="group" aria-labelledby="graph-title-m">
+            <title id="graph-title-m">Five projects covering voice, events, documents, agents and evaluation.</title>
             <path class="edge e1" d="M232 32 C 300 32, 300 250, 250 266"/>
             <path class="edge e2" d="M232 102 C 285 102, 285 250, 230 266"/>
             <path class="edge e3" d="M232 172 C 270 172, 270 250, 210 266"/>
@@ -241,59 +245,59 @@
               <text class="role" x="24" y="166">Documents in</text>
               <text class="name" x="24" y="187">cv_parser</text>
             </a>
-            <a class="node core" href="#ecommerce-support-agent">
+            <a class="node core" href="#langgraph-agent-backend">
               <rect x="8" y="266" width="300" height="80" rx="14"/>
               <text class="role" x="24" y="294">Agent with tools, RAG and approvals</text>
-              <text class="name" x="24" y="322">ecommerce-support-agent</text>
+              <text class="name" x="24" y="322">Support agent</text>
             </a>
             <a class="node" href="#jobfit-ai">
               <rect x="8" y="376" width="224" height="56" rx="12"/>
-              <text class="role" x="24" y="398">Evaluation</text>
+              <text class="role" x="24" y="398">Skill matching</text>
               <text class="name" x="24" y="419">jobfit-ai</text>
             </a>
           </svg>
-          <figcaption>The pieces of an AI product, and the project where I built each one. Select a box to jump to it.</figcaption>
+          <figcaption>Select a project to explore its design and tests. The connections show shared engineering themes.</figcaption>
         </figure>
       </div>
 
       <section id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">Projects</h2>
-        <p class="section-intro">Each one has runnable code, tests in CI and a README whose commands run as written.</p>
+        <p class="section-intro">Five Python projects, with source code, design notes and automated tests. Try the two browser demos without creating an account.</p>
 
-        <article class="project core" id="ecommerce-support-agent">
+        <article class="project core" id="langgraph-agent-backend">
           <div>
-            <h3>ecommerce-support-agent</h3>
+            <h3>E-commerce support agent</h3>
             <span class="kind">AI customer support for online stores</span>
           </div>
           <div>
             <p>A LangGraph agent that answers shoppers on web chat, WhatsApp, Instagram, Messenger and email. It looks up live products and orders in Shopify or WooCommerce, tracks shipments, and answers policy questions with retrieval over Milvus. When a ticket needs creating, it pauses for human approval. A second service runs automation workflows from an SQS queue.</p>
             <p class="proof">Streams tokens over SSE, keeps memory in Postgres and connects 20+ tool providers. The 480 unit tests run offline, and LangSmith evals score faithfulness, relevancy and tool choice.</p>
             <p class="stack">Built with Python, FastAPI, LangGraph, Postgres, Redis, Milvus, SQS, OpenTelemetry and Docker.</p>
-            <p class="links"><a href="https://github.com/siva-jega/ecommerce-support-agent">Code on GitHub</a><a href="https://github.com/siva-jega/ecommerce-support-agent/blob/main/docs/architecture.md">Architecture notes</a></p>
+            <p class="links"><a href="https://github.com/siva-jega/langgraph-agent-backend">Code on GitHub</a><a href="https://github.com/siva-jega/langgraph-agent-backend/blob/main/docs/architecture.md">Architecture notes</a></p>
           </div>
         </article>
 
         <article class="project" id="jobfit-ai">
           <div>
-            <h3>jobfit-ai</h3>
+            <h3>JobFit AI</h3>
             <span class="kind">Resume-to-job matching that explains itself</span>
           </div>
           <div>
             <p>Extracts skills from a resume and a job description, scores the fit, and shows which must-haves are matched, substitutable or missing. It runs as a CLI, a REST API and an MCP server that Claude Desktop can call.</p>
-            <p class="proof">Every extractor is measured on a held-out labelled set. The lexical extractor reaches 0.864 F1 against a 0.615 keyword baseline, and CI fails the build if that score drops below 0.80.</p>
+            <p class="proof">On 30 synthetic holdout documents, my lexical extractor scored 0.864 F1 against a 0.615 dictionary baseline. CI checks that the lexical score stays at or above 0.80.</p>
             <p class="stack">Built with Python, FastAPI, MCP, fastembed, an LLM extractor with grounded structured outputs, and pytest.</p>
-            <p class="links"><a href="https://github.com/siva-jega/jobfit-ai">Code on GitHub</a></p>
+            <p class="links"><a href="demos/jobfit.html">Compare sample matches</a><a href="https://github.com/siva-jega/jobfit-ai">Code on GitHub</a><a href="https://github.com/siva-jega/jobfit-ai/blob/main/evals/results/latest.md">Evaluation results</a></p>
           </div>
         </article>
 
         <article class="project" id="event-processing">
           <div>
-            <h3>event_processing</h3>
+            <h3>Event processing</h3>
             <span class="kind">Streaming analytics pipeline</span>
           </div>
           <div>
             <p>An ingestion API publishes events to Kafka. A batching consumer writes them to Postgres, and an analytics API serves cached aggregates that also feed Superset dashboards.</p>
-            <p class="proof">Writes are idempotent, so Kafka redeliveries never duplicate rows (an integration test proves it). Poison batches go to a dead-letter topic. The API refuses events with 503 instead of dropping them when Kafka is down.</p>
+            <p class="proof">The API waits for a Kafka acknowledgement. I tested duplicate delivery against PostgreSQL and simulated database and dead-letter failures to check when the consumer advances its offsets.</p>
             <p class="stack">Built with Python, FastAPI, Kafka, Postgres, Redis, Prometheus, OpenTelemetry and Docker Compose.</p>
             <p class="links"><a href="https://github.com/siva-jega/event_processing">Code on GitHub</a></p>
           </div>
@@ -301,12 +305,12 @@
 
         <article class="project" id="audio-chatbot">
           <div>
-            <h3>audio_chatbot</h3>
+            <h3>Audio chatbot</h3>
             <span class="kind">Voice chat with a local LLM</span>
           </div>
           <div>
             <p>Speak in the browser. Whisper transcribes on the server, and TinyLlama replies. Everything runs locally, with no API keys, on GPU or CPU.</p>
-            <p class="proof">The upload path checks size and type, converts audio with ffmpeg, and returns clear HTTP errors. Tests use a fake model service, so the API is covered in under a second without downloading weights.</p>
+            <p class="proof">The upload path checks size and type, converts audio to 16 kHz mono WAV and cleans up temporary files. Tests run real ffmpeg conversions and use a simulated model for API responses.</p>
             <p class="stack">Built with Python, FastAPI, Hugging Face Transformers, ffmpeg and vanilla JavaScript.</p>
             <p class="links"><a href="https://github.com/siva-jega/audio_chatbot">Code on GitHub</a></p>
           </div>
@@ -314,14 +318,14 @@
 
         <article class="project" id="cv-parser">
           <div>
-            <h3>cv_parser</h3>
+            <h3>CV Parser</h3>
             <span class="kind">Resume parsing at taxonomy scale</span>
           </div>
           <div>
             <p>Turns PDF, DOCX, TXT and RTF resumes into contact details plus skills mapped onto an 18,000-skill taxonomy. It works as a library, a CLI, or a JWT-secured API with bulk ZIP upload.</p>
-            <p class="proof">I rewrote my 2020 version to replace a per-line scan of every skill with an n-gram hash index. A one-page PDF now parses in about 14 ms, and passwords are hashed instead of stored in plain text.</p>
+            <p class="proof">I rewrote my 2020 version to replace a per-line scan of every skill with an n-gram hash index. On a one-page sample PDF, the median parse time across 50 runs was 11.85 ms with the index loaded.</p>
             <p class="stack">Built with Python, Flask, SQLAlchemy, pdfplumber and python-docx.</p>
-            <p class="links"><a href="https://github.com/siva-jega/cv_parser">Code on GitHub</a></p>
+            <p class="links"><a href="demos/skills.html">Try skill extraction</a><a href="https://github.com/siva-jega/cv_parser">Code on GitHub</a><a href="https://github.com/siva-jega/cv_parser#reproduce-the-benchmark">Benchmark</a></p>
           </div>
         </article>
       </section>

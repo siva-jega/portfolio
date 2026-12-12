@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JobFit AI demo · Sivakumar Jegatheesan</title>
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="demo.js"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Projects">
+    <a href="../index.html#projects">← All projects</a>
+    <a href="skills.html">Try CV Parser →</a>
+  </nav>
+  <header>
+    <small>JobFit AI / Evaluation explorer</small>
+    <h1>What changes the match?</h1>
+    <p>Choose a role and a sample résumé to see why the score changes. These are precomputed results from the Python matcher for 32 synthetic pairs.</p>
+  </header>
+  <noscript>Enable JavaScript to try this demo.</noscript>
+  <p role="status" id="status">Loading sample results…</p>
+  <div class="panels" hidden>
+    <section aria-label="Sample pair">
+      <label for="role">Target role</label>
+      <select id="role"></select>
+      <p id="job"></p>
+      <label for="resume">Sample résumé</label>
+      <select id="resume"></select>
+      <p id="experience"></p>
+    </section>
+    <section aria-label="Results" aria-live="polite" aria-atomic="true">
+      <div class="metric"><h2>Fit score</h2><strong id="value"></strong></div>
+      <div class="track"><div id="bar"></div></div>
+      <div id="results"></div>
+    </section>
+  </div>
+  <footer>
+    <p>Required skills carry twice the weight of preferred skills. Substitutes earn half credit. Skill coverage contributes 85% of the score and TF-IDF text similarity contributes 15%. These examples illustrate how the algorithm works. They do not predict hiring outcomes.</p>
+    <a href="https://github.com/siva-jega/jobfit-ai/blob/main/src/jobfit/match.py">View the Python implementation</a>
+  </footer>
+</main>
+</body>
+</html>
