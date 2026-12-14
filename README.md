@@ -17,6 +17,7 @@ Clone the two projects alongside this repository. In a Python 3.12 virtual envir
 python -m pip install -e ../jobfit-ai -e ../cv_parser
 python scripts/build_demos.py --jobs ../jobfit-ai/evals/datasets/matching_v1.json --skills
 python scripts/check_site.py
+node scripts/check_demos.cjs
 ```
 
-Only the generated data is required for deployment. The [site checks](scripts/check_site.py) verify local links, fragments, input pairs and index references.
+The [site checks](scripts/check_site.py) verify local links, fragments, input pairs and index references. The [demo checks](scripts/check_demos.cjs) use Node.js with no extra packages to exercise the browser matcher and recalculate every JobFit score from the displayed evidence. Only the static pages, scripts, stylesheet and generated data are required for deployment.

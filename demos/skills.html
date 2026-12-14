@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CV Parser demo · Sivakumar Jegatheesan</title>
   <link rel="stylesheet" href="demo.css">
+  <script defer src="matcher.js"></script>
   <script defer src="demo.js"></script>
 </head>
 <body>
@@ -24,7 +25,7 @@
     <section aria-label="Input text">
       <form>
         <label for="text">Experience</label>
-        <textarea maxlength="5000" id="text" rows="7" spellcheck="false" autocomplete="off">I built Python APIs with Flask and PostgreSQL, packaged services in Docker and used Redis for caching.</textarea>
+        <textarea maxlength="5000" id="text" rows="7" spellcheck="false" autocomplete="off">I built Python APIs with Flask and MongoDB, packaged services in Docker and used Redis for caching.</textarea>
         <div class="controls">
           <button class="primary" type="submit">Find skills</button>
           <button id="example" type="button">Another example</button>
@@ -39,7 +40,7 @@
     </section>
   </div>
   <footer>
-    <p>This JavaScript version uses the Python parser’s categorized index and aliases. It looks up phrases of up to eight tokens. The 2020 taxonomy can miss newer tools or match ordinary words. The Python package also reads PDF, DOCX and RTF files.</p>
+    <p>This JavaScript version uses the Python parser’s categorized index and aliases. It looks up phrases of up to eight tokens. The 2020 taxonomy has gaps. For example, it recognizes “PostgreSQL DBA” as a role and has no separate entry for “PostgreSQL”. It can also match ordinary words. The Python package also reads PDF, DOCX and RTF files.</p>
     <a href="https://github.com/siva-jega/cv_parser/blob/main/cv_parser/taxonomy.py">View the Python implementation</a>
   </footer>
 </main>

@@ -39,6 +39,9 @@ function jobfit(data) {
     byId("bar").style.width = row.score + "%";
     results.replaceChildren(element("p", "Skill coverage " + Math.round(row.skill_score * 100) +
       "% · Text similarity " + Math.round(row.text_similarity * 100) + "%"));
+    if (role.value === "ai_engineer") {
+      results.append(element("p", "The matcher scores Pinecone and pgvector separately, even though this job accepts either. The same substitute can earn partial credit for both."));
+    }
     group("Matched", row.matched);
     group("Partial credit", row.substituted.map(s => s.has + " for " + s.required), "sub");
     group("Missing requirements", row.missing_must, "missing");
@@ -50,8 +53,7 @@ function jobfit(data) {
 }
 
 function parser(data) {
-  const lookup = new Map(data.loose);
-  const exact = new Map(data.exact);
+  const match = createSkillMatcher(data);
   const text = byId("text");
   const samples = [
     text.defaultValue,
@@ -60,30 +62,11 @@ function parser(data) {
   ];
   let selected = 0;
   function render() {
-    const tokens = (text.value.match(/[a-z0-9][a-z0-9+#.]*|\.[a-z0-9]+/gi) || [])
-      .map(t => t.replace(/\.+$/, "")).filter(Boolean);
-    const lower = tokens.map(t => t.toLowerCase());
-    const seen = new Set();
-    const categories = new Map();
-    function collect(ids) {
-      for (const id of ids || []) {
-        if (seen.has(id)) continue;
-        seen.add(id);
-        const [name, category] = data.entries[id];
-        if (!categories.has(category)) categories.set(category, []);
-        categories.get(category).push(name);
-      }
-    }
-    for (let i = 0; i < lower.length; i++) {
-      for (let n = Math.min(8, lower.length - i); n > 0; n--) {
-        collect(lookup.get(lower.slice(i, i + n).join(" ")));
-      }
-      collect(exact.get(tokens[i]));
-    }
-    score.textContent = seen.size;
+    const { count, categories, hasTokens } = match(text.value);
+    score.textContent = count;
     results.replaceChildren();
-    if (!seen.size) {
-      results.append(element("p", tokens.length ? "No matches in this index. Try a specific tool like PostgreSQL." :
+    if (!count) {
+      results.append(element("p", hasTokens ? "No matches in this index. Try Python, MongoDB or Docker." :
         "Enter a short example to find matches."));
     }
     for (const [category, names] of categories) group(category, names);
